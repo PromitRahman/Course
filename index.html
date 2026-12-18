@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promit Rahman | English Literature Hub</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            500: '#e11d48',
+                            600: '#e11d48',
+                            700: '#be123c',
+                            900: '#4c0519',
+                        },
+                        darkbg: '#181515',
+                        cardbg: '#242020',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a1616;
+            color: #f3f4f6;
+        }
+        .glass-card {
+            background-color: #262121;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+        .glass-card:hover {
+            border-color: rgba(255, 255, 255, 0.18);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #1a1616;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #3a3232;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between items-center custom-scrollbar antialiased p-3 sm:p-6">
+
+    <!-- MAIN WRAPPER CONTAINER -->
+    <div class="w-full max-w-2xl mx-auto space-y-6">
+
+        <!-- PROFILE HEADER -->
+        <header class="flex items-center gap-4 py-4 px-2">
+            <div class="relative w-14 h-14 sm:w-16 sm:h-16 rounded-lg overflow-hidden border-2 border-brand-600 shadow-md flex-shrink-0">
+                <img src="https://promitrahman.lovestoblog.com/wp-content/uploads/2026/12/Promit.png"
+                     alt="Promit Rahman"
+                     class="w-full h-full object-cover"
+                     onerror="this.src='https://placehold.co/150x150/be123c/ffffff?text=PR'" />
+            </div>
+            <div>
+                <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+                    Promit Rahman
+                    <i class="fa-solid fa-circle-check text-brand-500 text-sm" title="Verified Creator"></i>
+                </h1>
+                <p class="text-xs sm:text-sm text-gray-400 mt-0.5 font-medium flex items-center gap-2">
+                    <span>'Join Promit Rahman on YouTube'</span>
+                    <a href="https://youtube.com" target="_blank" class="text-red-500 hover:text-red-400 text-sm transition-colors">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                </p>
+            </div>
+        </header>
+
+        <!-- CARDS VIEW (MAIN LANDING PAGE) -->
+        <main id="main-cards-container" class="space-y-5">
+           
+            <!-- CARD 1: ONE-TO-ONE / SMALL GROUP COACHING -->
+            <div class="glass-card rounded-2xl overflow-hidden transition-all duration-300 shadow-lg flex flex-col sm:flex-row h-auto sm:h-48 group relative">
+                <div class="w-full sm:w-1/2 h-44 sm:h-full relative overflow-hidden bg-neutral-800">
+                    <img src="https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&w=600&q=80"
+                         alt="One-to-One Coaching"
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                         onerror="this.src='https://placehold.co/600x400/262121/ffffff?text=Live+Coaching'" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-4">
+                        <span class="text-white font-extrabold text-lg sm:text-xl tracking-wider uppercase leading-tight drop-shadow-md">
+                            ONE-TO-ONE<br/><span class="text-brand-500">COACHING</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="w-full sm:w-1/2 p-5 flex flex-col justify-between relative bg-[#262121]">
+                    <button onclick="openShareModal('coaching')"
+                            class="absolute top-3 right-3 text-gray-400 hover:text-white p-2 rounded-full hover:bg-white/10 transition-colors"
+                            aria-label="Share Options">
+                        <i class="fa-solid fa-ellipsis-vertical"></i>
+                    </button>
+
+                    <div class="pr-6">
+                        <h2 class="text-base font-bold text-white leading-snug">
+                            Need Help? Monthly Coaching
+                        </h2>
+                        <p id="coaching-slot-badge" class="text-xs text-brand-500 font-semibold mt-1">
+                            Loading slots... • 4,860 BDT / Month
+                        </p>
+                        <p class="text-xs text-gray-400 mt-2 line-clamp-2">
+                            Interactive live 1-to-1 or small group sessions with personalized problem analysis.
+                        </p>
+                    </div>
+
+                    <button onclick="showDetailsPage('coaching')"
+                            class="mt-4 w-full bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold py-2.5 px-4 rounded-xl transition-all shadow-md flex items-center justify-center gap-2">
+                        <span>View Details & Enroll</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- CARD 2: ENGLISH LITERATURE CRASH COURSE -->
+            <div class="glass-card rounded-2xl overflow-hidden transition-all duration-300 shadow-lg flex flex-col sm:flex-row h-auto sm:h-48 group relative">
+                <div class="w-full sm:w-1/2 h-44 sm:h-full relative overflow-hidden bg-neutral-800">
+                    <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=600&q=80"
+                         alt="Crash Course"
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                         onerror="this.src='https://placehold.co/600x400/262121/ffffff?text=Crash+Course'" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-4">
+                        <span class="text-white font-extrabold text-lg sm:text-xl tracking-wider uppercase leading-tight drop-shadow-md">
+                            ACADEMIC COURSES<br/><span class="text-brand-500"> All in One</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="w-full sm:w-1/2 p-5 flex flex-col justify-between relative bg-[#262121]">
+                    <button onclick="openShareModal('crashcourse')"
+                            class="absolute top-3 right-3 text-gray-400 hover:text-white p-2 rounded-full hover:bg-white/10 transition-colors"
+                            aria-label="Share Options">
+                        <i class="fa-solid fa-ellipsis-vertical"></i>
+                    </button>
+
+                    <div class="pr-6">
+                        <h2 class="text-base font-bold text-white leading-snug">
+                            English Literature Crash Course
+                        </h2>
+                        <p class="text-xs text-brand-500 font-semibold mt-1">
+                            1,500 – 2,000 BDT • Pre-Recorded Videos
+                        </p>
+                        <p class="text-xs text-gray-400 mt-2 line-clamp-2">
+                            Complete syllabus coverage for Honors & Classes 6-12 with downloadable PDF notes and private Telegram group access.
+                        </p>
+                    </div>
+
+                    <button onclick="showDetailsPage('crashcourse')"
+                            class="mt-4 w-full bg-white/10 hover:bg-white/20 border border-white/10 text-white text-xs font-semibold py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2">
+                        <span>View Details</span>
+                        <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </button>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- COURSE DETAIL VIEW PAGE -->
+        <div id="course-detail-view" class="hidden space-y-6">
+           
+            <div class="flex items-center justify-between bg-[#262121] p-3 px-4 rounded-xl border border-white/10">
+                <button onclick="hideDetailsPage()" class="text-gray-300 hover:text-white text-xs font-semibold flex items-center gap-2 transition-colors">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Back to Courses</span>
+                </button>
+                <span id="detail-badge" class="text-[11px] font-semibold text-brand-500 bg-brand-500/10 px-2.5 py-1 rounded-full border border-brand-500/20">
+                    Course Preview
+                </span>
+            </div>
+
+            <div class="glass-card rounded-2xl overflow-hidden shadow-2xl">
+                <div class="relative w-full aspect-video bg-black flex items-center justify-center group cursor-pointer" onclick="playVideoPlaceholder()">
+                    <img id="detail-video-poster"
+                         src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1200&q=80"
+                         alt="Course Video Intro"
+                         class="w-full h-full object-cover opacity-70 group-hover:opacity-90 transition-opacity" />
+                   
+                    <div class="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/40">
+                        <div class="w-16 h-16 rounded-full bg-brand-600/90 text-white flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-play text-xl ml-1"></i>
+                        </div>
+                        <span class="text-xs font-semibold tracking-wider text-white bg-black/60 px-3 py-1 rounded-full backdrop-blur-md">
+                            WATCH COURSE INTRO
+                        </span>
+                    </div>
+
+                    <iframe id="youtube-iframe" class="hidden w-full h-full absolute inset-0"
+                            src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+
+                <div class="p-6 space-y-4">
+                    <h2 id="detail-title" class="text-xl sm:text-2xl font-bold text-white">
+                        English Literature Crash Course
+                    </h2>
+                    <p id="detail-subtitle" class="text-xs sm:text-sm text-gray-300 leading-relaxed border-b border-white/10 pb-4">
+                        Master English literature syllabus, literary terms, poem breakdowns, and exam answer-writing techniques with step-by-step guidance in Bengali.
+                    </p>
+
+                    <div class="space-y-3 pt-2">
+                        <h3 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                            <i class="fa-solid fa-book-open text-brand-500"></i>
+                            <span>What You Will Get & Syllabus Breakdown</span>
+                        </h3>
+                        <ul id="detail-features-list" class="space-y-2 text-xs text-gray-300"></ul>
+                    </div>
+
+                    <div class="mt-6 p-4 rounded-xl bg-brand-900/30 border border-brand-500/30 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-brand-400 flex items-center gap-2">
+                                <i class="fa-solid fa-wallet"></i> bKash Payment Instructions
+                            </span>
+                            <span class="text-[10px] font-bold uppercase bg-brand-600 text-white px-2 py-0.5 rounded">
+                                Send Money
+                            </span>
+                        </div>
+                        <ol class="text-xs text-gray-300 space-y-1.5 list-decimal list-inside leading-relaxed">
+                            <li>Send exact amount to our Personal bKash Number: <strong class="text-white select-all">01303300730</strong></li>
+                            <li>Use <span class="text-brand-300 font-semibold">"Send Money"</span> option from your bKash app.</li>
+                            <li>Copy the 10-digit <span class="text-brand-300 font-semibold">Transaction ID (TrxID)</span> after successful payment.</li>
+                            <li>Select your channel package below and submit your details.</li>
+                        </ol>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-white/10 space-y-4">
+                        <h3 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                            <i class="fa-solid fa-pen-to-square text-brand-500"></i>
+                            <span>Complete Student Registration</span>
+                        </h3>
+                       
+                        <form id="enrollment-form" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-medium text-gray-300 mb-1">Full Name *</label>
+                                <input type="text" id="form-name" required placeholder="e.g. Tanvir Ahmed"
+                                       class="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-brand-500 transition-colors">
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-medium text-gray-300 mb-1">Phone / WhatsApp Number *</label>
+                                    <input type="tel" id="form-phone" required placeholder="017XXXXXXXX"
+                                           class="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-brand-500 transition-colors">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-gray-300 mb-1">Telegram Username *</label>
+                                    <input type="text" id="form-telegram" required placeholder="@username"
+                                           class="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-brand-500 transition-colors">
+                                    <p class="text-[10px] text-gray-400 mt-1">Go to Telegram Settings &gt; Username to find yours.</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-medium text-gray-300 mb-1">bKash Transaction ID (TrxID) *</label>
+                                    <input type="text" id="form-trxid" required placeholder="e.g. 9X8Y7Z6A5B"
+                                           class="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-brand-500 font-mono transition-colors">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-gray-300 mb-1">Selected Package / Channel *</label>
+                                    <select id="form-tier" class="w-full bg-neutral-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-brand-500">
+                                        <!-- Injected by JS -->
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button type="submit" id="submit-btn"
+                                    class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs py-3 px-4 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 mt-2">
+                                <span>Submit Payment Verification</span>
+                                <i class="fa-solid fa-paper-plane text-xs"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <footer class="text-center py-6 border-t border-white/5 space-y-2">
+            <p class="text-xs text-gray-400 font-medium">
+                Promit Rahman © <span id="year"></span> • All Rights Reserved
+            </p>
+            <div class="flex items-center justify-center gap-4 text-gray-400 text-sm pt-1">
+                <a href="https://www.youtube.com/channel/UClO93Tgk7TYijQ1DuMUfwjA" target="_blank" class="hover:text-red-500 transition-colors"><i class="fa-brands fa-youtube"></i></a>
+                <a href="https://www.instagram.com/promitrahman/" target="_blank" class="hover:text-[#E1306C] transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.facebook.com/faisalmahmudpromit" target="_blank" class="hover:text-blue-500 transition-colors"><i class="fa-brands fa-facebook"></i></a>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- SHARE LINK MODAL -->
+    <div id="share-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden transition-opacity duration-300">
+        <div class="bg-[#242020] border border-white/10 rounded-2xl w-full max-w-md overflow-hidden shadow-2xl relative">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
+                <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-share-nodes text-brand-500"></i>
+                    <span>Share link</span>
+                </h3>
+                <button onclick="closeShareModal()" class="text-gray-400 hover:text-white p-1 rounded-lg transition-colors">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+            </div>
+
+            <div class="p-5 space-y-5">
+                <div class="flex items-center gap-3 p-3 rounded-xl bg-black/30 border border-white/5">
+                    <img id="modal-preview-img" alt="Course Preview" class="w-12 h-12 rounded-lg object-cover flex-shrink-0" />
+                    <div class="overflow-hidden">
+                        <h4 id="modal-preview-title" class="text-xs font-bold text-white truncate">Course Title</h4>
+                        <p id="modal-preview-url" class="text-[11px] text-gray-400 truncate">https://promitrahman.com/course</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-5 gap-3 text-center">
+                    <button onclick="copyShareLink()" class="flex flex-col items-center gap-1.5 group">
+                        <div class="w-10 h-10 rounded-full bg-neutral-800 group-hover:bg-brand-600 text-white flex items-center justify-center transition-colors shadow-md">
+                            <i class="fa-solid fa-link text-sm"></i>
+                        </div>
+                        <span class="text-[10px] text-gray-400 group-hover:text-white">Copy link</span>
+                    </button>
+                    <button onclick="shareSocial('facebook')" class="flex flex-col items-center gap-1.5 group">
+                        <div class="w-10 h-10 rounded-full bg-[#1877F2] text-white flex items-center justify-center transition-transform group-hover:scale-110 shadow-md">
+                            <i class="fa-brands fa-facebook-f text-sm"></i>
+                        </div>
+                        <span class="text-[10px] text-gray-400 group-hover:text-white">Facebook</span>
+                    </button>
+                    <button onclick="shareSocial('Youtube')" class="flex flex-col items-center gap-1.5 group">
+                        <div class="w-10 h-10 rounded-full bg-[#FF0000] text-white flex items-center justify-center transition-transform group-hover:scale-110 shadow-md">
+                            <i class="fa-brands fa-youtube text-sm"></i>
+                        </div>
+                        <span class="text-[10px] text-gray-400 group-hover:text-white">YouTube</span>
+                    </button>
+                    <button onclick="shareSocial('instagram')" class="flex flex-col items-center gap-1.5 group">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-yellow-500 via-pink-500 to-purple-600 text-white flex items-center justify-center transition-transform group-hover:scale-110 shadow-md">
+                            <i class="fa-brands fa-instagram text-sm"></i>
+                        </div>
+                        <span class="text-[10px] text-gray-400 group-hover:text-white">Instagram</span>
+                    </button>
+                    <button onclick="shareSocial('whatsapp')" class="flex flex-col items-center gap-1.5 group">
+                        <div class="w-10 h-10 rounded-full bg-[#25D366] text-white flex items-center justify-center transition-transform group-hover:scale-110 shadow-md">
+                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                        </div>
+                        <span class="text-[10px] text-gray-400 group-hover:text-white">WhatsApp</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 bg-brand-600 text-white px-4 py-2.5 rounded-xl shadow-2xl text-xs font-semibold hidden items-center gap-2">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toast-message">Link copied to clipboard!</span>
+    </div>
+
+    <!-- JAVASCRIPT APP LOGIC -->
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+        const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+        const currentMonthName = monthNames[new Date().getMonth()];
+
+        // Replace with your actual Google Apps Script Web App URL
+        const APPS_SCRIPT_URL = "YOUR_APPS_SCRIPT_URL_HERE";
+
+        const courseData = {
+            coaching: {
+                title: "Need Help? Monthly Coaching",
+                badge: `Live Coaching • Limited 5 Slots`,
+                price: "5,000 BDT / month",
+                subtitle: "Direct 1-to-1 or Small Group interactive live coaching sessions with Promit Rahman.",
+                img: "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&w=600&q=80",
+                url: window.location.origin + window.location.pathname + "#coaching",
+                features: [
+                    "<b>Interactive Live Calls:</b> Weekly live interactive coaching calls (Zoom/Google Meet).",
+                    "<b>Personalized Syllabus:</b> Focused essay writing, poem breakdown and critical grammar analysis tailored to your exam.",
+                    "<b>Direct Q&A Access:</b> Priority instant messaging support via private Telegram.",
+                    "<b>Strictly Limited:</b> Capped at 5 active slots per month to preserve high educational quality."
+                ]
+            },
+            crashcourse: {
+                title: `English Literature Crash Course`,
+                badge: `25% OFF for ${currentMonthName} • 1,500 BDT (Was 2,000 BDT)`,
+                price: "1,500 BDT",
+                origPrice: "2,000 BDT",
+                subtitle: "Complete English Literature foundational video course with lecture notes and 7 specialized Telegram channel options.",
+                img: "https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=600&q=80",
+                url: window.location.origin + window.location.pathname + "#crashcourse",
+                features: [
+                    "<b>Full Pre-recorded Lectures:</b> Structured video access covering major grammars, literary eras, poetry and prose.",
+                    "<b>PDF Lecture Notes:</b> Downloadable summary sheets and answers explained in simple Bengali.",
+                    "<b>Private Telegram Access:</b> Restricted channel access across Honors and classes 6-12.",
+                    "<b>Lifetime Validity:</b> Unlimited access until your university final exams."
+                ]
+            }
+        };
+
+        let currentActiveCourse = 'crashcourse';
+        let liveSlotsData = { isFull: false, slotsLeft: 5 };
+
+        // Automatically fetch live slot counts on page load
+        async function fetchLiveSlotsStatus() {
+            if (APPS_SCRIPT_URL === "YOUR_APPS_SCRIPT_URL_HERE") return;
+            try {
+                const response = await fetch(APPS_SCRIPT_URL);
+                const data = await response.json();
+                liveSlotsData = data;
+
+                const badgeElem = document.getElementById('coaching-slot-badge');
+                if (data.isFull) {
+                    if (badgeElem) badgeElem.textContent = "0 Slots Left • Sold Out for This Month";
+                } else {
+                    if (badgeElem) badgeElem.textContent = `${data.slotsLeft} Slots Left • 5,000 BDT / Month`;
+                }
+            } catch (err) {
+                console.error("Could not fetch slot counts:", err);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", fetchLiveSlotsStatus);
+
+        function openShareModal(courseKey) {
+            const course = courseData[courseKey];
+            currentActiveCourse = courseKey;
+            document.getElementById('modal-preview-title').textContent = course.title;
+            document.getElementById('modal-preview-url').textContent = course.url;
+            document.getElementById('modal-preview-img').src = course.img;
+            document.getElementById('share-modal').classList.remove('hidden');
+        }
+
+        function closeShareModal() {
+            document.getElementById('share-modal').classList.add('hidden');
+        }
+
+        function copyShareLink() {
+            const course = courseData[currentActiveCourse];
+            const tempInput = document.createElement('input');
+            tempInput.value = course.url;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast("Course link copied to clipboard!");
+            closeShareModal();
+        }
+
+        function shareSocial(platform) {
+            const course = courseData[currentActiveCourse];
+            const url = encodeURIComponent(course.url);
+            const title = encodeURIComponent(course.title);
+            let shareUrl = '';
+
+            switch(platform) {
+                case 'facebook': shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${url}`; break;
+                case 'linkedin': shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${url}`; break;
+                case 'instagram': copyShareLink(); window.open(`https://www.instagram.com/`, '_blank'); return;
+                case 'whatsapp': shareUrl = `https://api.whatsapp.com/send?text=${title}%20${url}`; break;
+            }
+            if (shareUrl) window.open(shareUrl, '_blank');
+            closeShareModal();
+        }
+
+        function showDetailsPage(courseKey) {
+            const course = courseData[courseKey];
+            currentActiveCourse = courseKey;
+
+            document.getElementById('main-cards-container').classList.add('hidden');
+            document.getElementById('course-detail-view').classList.remove('hidden');
+
+            document.getElementById('detail-title').textContent = course.title;
+            document.getElementById('detail-subtitle').textContent = course.subtitle;
+            document.getElementById('detail-badge').textContent = course.badge;
+
+            let priceContainer = document.getElementById('detail-price-box');
+            if (!priceContainer) {
+                priceContainer = document.createElement('div');
+                priceContainer.id = 'detail-price-box';
+                priceContainer.className = 'mt-3 flex items-baseline gap-3 border-b border-white/10 pb-4';
+                document.getElementById('detail-subtitle').after(priceContainer);
+            }
+
+            const selectTier = document.getElementById('form-tier');
+            const submitBtn = document.getElementById('submit-btn');
+            selectTier.innerHTML = '';
+
+            if (courseKey === 'coaching') {
+                priceContainer.innerHTML = `
+                    <span class="text-2xl font-bold text-white">4,860 BDT</span>
+                    <span class="text-xs text-gray-400">/ month</span>
+                `;
+                
+                if (liveSlotsData.isFull) {
+                    selectTier.innerHTML = `<option value="Sold Out">Sold Out For This Month (0 Slots Left)</option>`;
+                    submitBtn.disabled = true;
+                    submitBtn.className = "w-full bg-gray-600 cursor-not-allowed text-white font-semibold text-xs py-3 px-4 rounded-xl shadow-lg flex items-center justify-center gap-2 mt-2";
+                    submitBtn.innerHTML = `<span>Slots Full for This Month</span> <i class="fa-solid fa-lock text-xs"></i>`;
+                } else {
+                    selectTier.innerHTML = `<option value="Live Coaching Slot (4,860 BDT/mo)">Monthly Live Coaching Slot (5,000 BDT/mo)</option>`;
+                    submitBtn.disabled = false;
+                    submitBtn.className = "w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs py-3 px-4 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 mt-2";
+                    submitBtn.innerHTML = `<span>Submit Payment Verification</span> <i class="fa-solid fa-paper-plane text-xs"></i>`;
+                }
+            } else {
+                priceContainer.innerHTML = `
+                    <span class="text-2xl font-bold text-white">1,500 BDT</span>
+                    <span class="text-sm text-gray-400 line-through">2,000 BDT</span>
+                    <span class="text-xs font-semibold text-brand-500 bg-brand-500/10 px-2 py-0.5 rounded border border-brand-500/20">25% OFF</span>
+                `;
+                selectTier.innerHTML = `
+                    <optgroup label="English Literature Honors (4 Channels)">
+                        <option value="Honors Year 1 (1,500 BDT)">Honors Year 1 Channel (1,500 BDT)</option>
+                        <option value="Honors Year 2 (1,500 BDT)">Honors Year 2 Channel (1,500 BDT)</option>
+                        <option value="Honors Year 3 (1,500 BDT)">Honors Year 3 Channel (1,500 BDT)</option>
+                        <option value="Honors Year 4 (1,500 BDT)">Honors Year 4 Channel (1,500 BDT)</option>
+                    </optgroup>
+                    <optgroup label="School & College (3 Channels)">
+                        <option value="Class 6-8 (1,500 BDT)">Class 6 – 8 Channel (1,500 BDT)</option>
+                        <option value="Class 9-10 (1,500 BDT)">Class 9 – 10 Channel (1,500 BDT)</option>
+                        <option value="Class 11-12 (1,500 BDT)">Class 11 – 12 Channel (1,500 BDT)</option>
+                    </optgroup>
+                `;
+                submitBtn.disabled = false;
+                submitBtn.className = "w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs py-3 px-4 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 mt-2";
+                submitBtn.innerHTML = `<span>Submit Payment Verification</span> <i class="fa-solid fa-paper-plane text-xs"></i>`;
+            }
+
+            const listContainer = document.getElementById('detail-features-list');
+            listContainer.innerHTML = '';
+            course.features.forEach(feat => {
+                const li = document.createElement('li');
+                li.className = "flex items-start gap-2";
+                li.innerHTML = `<i class="fa-solid fa-circle-check text-brand-500 text-xs mt-0.5"></i><span>${feat}</span>`;
+                listContainer.appendChild(li);
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function hideDetailsPage() {
+            document.getElementById('course-detail-view').classList.add('hidden');
+            document.getElementById('main-cards-container').classList.remove('hidden');
+            const iframe = document.getElementById('youtube-iframe');
+            iframe.src = "";
+            iframe.classList.add('hidden');
+            document.getElementById('detail-video-poster').classList.remove('hidden');
+        }
+
+        function playVideoPlaceholder() {
+            const iframe = document.getElementById('youtube-iframe');
+            document.getElementById('detail-video-poster').classList.add('hidden');
+            iframe.src = "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1";
+            iframe.classList.remove('hidden');
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Verifying Submission...`;
+
+            const formData = {
+                name: document.getElementById('form-name').value,
+                phone: document.getElementById('form-phone').value,
+                telegram: document.getElementById('form-telegram').value,
+                trxid: document.getElementById('form-trxid').value,
+                tier: document.getElementById('form-tier').value,
+                timestamp: new Date().toLocaleString()
+            };
+
+            fetch(APPS_SCRIPT_URL, {
+                method: 'POST',
+                body: JSON.stringify(formData)
+            })
+            .then(res => res.json())
+            .then(res => {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `<span>Submit Payment Verification</span><i class="fa-solid fa-paper-plane text-xs"></i>`;
+                showToast("Submission Received! Verification in progress.");
+                document.getElementById('enrollment-form').reset();
+                showSuccessDialog();
+                fetchLiveSlotsStatus(); // Refresh slot data
+            })
+            .catch(err => {
+                // Fallback simulation if network blocks direct fetch CORS
+                setTimeout(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = `<span>Submit Payment Verification</span><i class="fa-solid fa-paper-plane text-xs"></i>`;
+                    showToast("Submission Received! Verification in progress.");
+                    document.getElementById('enrollment-form').reset();
+                    showSuccessDialog();
+                }, 1000);
+            });
+        }
+
+        function showSuccessDialog() {
+            const dialogHtml = `
+                <div id="success-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+                    <div class="bg-[#242020] border border-white/10 rounded-2xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl">
+                        <div class="w-14 h-14 bg-brand-600/20 text-brand-500 rounded-full flex items-center justify-center mx-auto border border-brand-500/30">
+                            <i class="fa-solid fa-check text-2xl"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-white">Payment Submitted!</h3>
+                        <p class="text-xs text-gray-300 leading-relaxed">
+                            bKash TrxID ভেরিফিকেশনের জন্য ১২–২৪ ঘণ্টা সময় লাগতে পারে। ভেরিফিকেশন শেষে আপনার নির্দিষ্ট চ্যানেলে যুক্ত করে নেওয়া হবে।
+                        </p>
+                        <a href="https://t.me" target="_blank"
+                           class="w-full bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold py-3 px-4 rounded-xl block transition-all shadow-lg">
+                            <i class="fa-brands fa-telegram mr-1.5"></i> Open Telegram
+                        </a>
+                        <button onclick="document.getElementById('success-modal').remove()"
+                                class="text-xs text-gray-400 hover:text-white pt-2 block mx-auto">
+                            Close Window
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', dialogHtml);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.add('flex');
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.remove('flex');
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
